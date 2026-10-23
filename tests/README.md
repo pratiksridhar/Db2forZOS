@@ -6,6 +6,7 @@ the repository root with `.venv/bin/python -m unittest tests.<module> -v`.
 
 | Module | Guards |
 |---|---|
+| [test_bounded_specs](test_bounded_specs.py) | Lexer, framing, lint/diff entry-point, compiler, selection and status properties over every input in a stated bound; see [bounded verification](../docs/test-design/bounded-verification.md) |
 | [test_db2check](test_db2check.py) | Every checker rule has a triggering fixture; parser, coverage, diff and bundle behavior |
 | [test_ddl](test_ddl.py) | `ddl.py` request plans and command behavior |
 | [test_evidence](test_evidence.py) | CSV export conversion, seeded catalog-comparison defects, recorded case outcomes and status |

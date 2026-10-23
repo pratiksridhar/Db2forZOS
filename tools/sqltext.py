@@ -74,6 +74,9 @@ def validate_statement(sql, kind="sql", terminator=";"):
     info = inspect_sql(sql)
     if info["nested_comments"]:
         raise ValueError("Nested comments are outside the portable SQL-processor subset")
+    # ibm-sql-comments ends a simple comment at "the end of a line" without naming the characters; split_script ends it at LF only.
+    if "\r" in sql.replace("\r\n", ""):
+        raise ValueError("A carriage return without a line feed is outside the portable SQL-processor subset")
     if kind == "sql" and info["semicolon_positions"]:
         raise ValueError("Ordinary SQL nodes require one unterminated statement")
     if kind == "sql_pl":

@@ -4,6 +4,20 @@ Dated reviews in [reviews/](reviews/) and the [campaign source review](source-re
 record exactly what was checked against which IBM edition. They are history: later
 changes do not re-certify them.
 
+## 2026-10-23: bounded verification of the tools
+
+`tests/test_bounded_specs.py` checks lexer, framing, lint and diff entry-point,
+compiler, case-selection, dependency-order and status properties over every input in
+a stated bound. Examples: every string of up to five significant characters, every
+Unicode code point, every valid combination of every model, and every truncation or
+deletion of each statement in the varied corpus. The method follows Anthropic's
+formal-verification post, scaled down to enumeration. The properties found four
+defects. `lint` exited 2 on a truncated CREATE INDEX and on `IN DATABASE` without a
+name, instead of reporting a parse error. A non-ASCII digit such as `²` crashed the
+tokenizer. A lone CR let `emit_sql` frame a statement that `split_script` then
+dropped, so `validate_statement` now rejects one. See
+[bounded verification](../test-design/bounded-verification.md).
+
 ## 2026-10-11: ALTER TABLE and delete rules follow the SQL Reference
 
 ALTER TABLE parsing and lint now follow the SQL Reference: optional ADD before a first key,

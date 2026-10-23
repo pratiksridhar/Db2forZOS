@@ -16,7 +16,8 @@ import re
 WORD_START = re.compile(r"[A-Za-z$#@]")
 WORD_CHARS = re.compile(r"[A-Za-z0-9_$#@]*")
 ORDINARY_IDENTIFIER = re.compile(r"[A-Z][A-Z0-9_]*")  # Identifiers in SQL: the uppercase ordinary form
-NUMBER = re.compile(r"(?:\d+\.\d*|\.\d+|\d+)(?:[Ee][+-]?\d+)?")
+NUMBER = re.compile(r"(?:\d+\.\d*|\.\d+|\d+)(?:[Ee][+-]?\d+)?", re.ASCII)
+DIGITS = "0123456789"  # str.isdigit() also accepts superscripts and other scripts' digits
 PLACEHOLDER = re.compile(r"\{\{[A-Z][A-Z0-9_]*\}\}")
 TERMINATOR_DIRECTIVE = re.compile(r"--#SET\s+TERMINATOR\s+(\S)", re.IGNORECASE)
 
@@ -183,7 +184,7 @@ def tokenize(sql, first_line=1):
             match = PLACEHOLDER.match(sql, i)
             tokens.append(Token("word", match.group(0), match.group(0), line))
             i = match.end()
-        elif ch.isdigit() or (ch == "." and sql[i + 1:i + 2].isdigit()):
+        elif ch in DIGITS or (ch == "." and NUMBER.match(sql, i)):
             match = NUMBER.match(sql, i)
             tokens.append(Token("number", match.group(0), match.group(0), line))
             i = match.end()
@@ -1426,8 +1427,8 @@ def _parse_table(cur, result, state):
     while not cur.at_end():
         line = cur.line()
         if cur.accept("IN", "DATABASE"):
-            a["placement"] = "database"
             a["database"] = cur.identifier().value
+            a["placement"] = "database"
             _clause(obj, "in-database", True, line, seen, "in")
         elif cur.accept("IN", "ACCELERATOR"):
             a["placement"] = "accelerator"

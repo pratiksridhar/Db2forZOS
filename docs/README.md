@@ -28,6 +28,7 @@ the [README](../README.md) for the overview.
 |---|---|
 | Coverage axes and the comparison policy | [Coverage model](test-design/coverage-model.md) |
 | The ordinary foreign-key case suite | [FK case design](test-design/create-table-foreign-key-test-cases.md) |
+| Properties the tools are checked against over every input in a bound | [Bounded verification](test-design/bounded-verification.md) |
 
 ## Planning and history
 

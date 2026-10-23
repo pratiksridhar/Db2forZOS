@@ -1095,6 +1095,8 @@ class Checker:
         if key in self.r.indexes:
             self.find("name.duplicate-object", f"Index {key} is already created.", result)
         self.r.indexes[key] = result
+        if "table" not in a:  # aborted before ON
+            return
         table_key = qualified(a["table"], default)
         if not self.reference("relation", table_key, result, "Index table"):
             return
