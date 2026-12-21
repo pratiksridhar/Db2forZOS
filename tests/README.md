@@ -11,6 +11,7 @@ the repository root with `.venv/bin/python -m unittest tests.<module> -v`.
 | [test_evidence](test_evidence.py) | CSV export conversion, seeded catalog-comparison defects, recorded case outcomes and status |
 | [test_kb](test_kb.py) | KB IDs and sources, Markdown links, templates, `kb.py` and `agent.py` smoke checks |
 | [test_layout](test_layout.py) | Every document is reachable from the README; clean root; shared locations in `tools/paths.py` |
+| [test_manuals](test_manuals.py) | PDF editions, chapter ranges, utility packaging, search and statement links |
 | [test_qa](test_qa.py) | Modeled-case selection, validation, campaign build and catalog comparison |
 | [test_relational](test_relational.py) | Parent/child model, dependency order and foreign-key catalog checks |
 | [test_routine_models](test_routine_models.py) | Trigger and native-procedure models |

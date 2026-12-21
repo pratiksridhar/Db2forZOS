@@ -43,6 +43,7 @@ real subsystem values first; see [environment and profiles](docs/environment.md)
 | Add a clause, object or checker rule | [Extending](docs/workflows/extending.md) |
 | Look up every command and exit code | [Command reference](docs/commands.md) |
 | Ask an agent for a common task | [Reusable prompts](docs/prompts.md) |
+| Find Db2 utilities, packaging and manual pages | [Db2 13 utilities](kb/utilities.md) |
 | Look up IBM syntax, defaults and sources | [IBM-derived reference](kb/README.md) |
 | See what is planned or how we got here | [Roadmap](docs/roadmap.md), [changelog](docs/history/CHANGELOG.md) |
 | Design cases systematically | [Coverage model](docs/test-design/coverage-model.md), [FK case design](docs/test-design/create-table-foreign-key-test-cases.md) |

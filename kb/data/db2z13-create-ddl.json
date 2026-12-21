@@ -335,6 +335,10 @@
       "title": "Db2 13 for z/OS SQL Reference",
       "url": "https://www.ibm.com/docs/en/SSEPEK_13.0.0/pdf/db2z_13_sqlrefbook.pdf"
     },
+    "ibm-utility-guide-pdf": {
+      "title": "Db2 13 for z/OS Utility Guide and Reference",
+      "url": "https://www.ibm.com/docs/en/SSEPEK_13.0.0/pdf/db2z_13_ugrefbook.pdf"
+    },
     "ibm-catalog-systriggers": {
       "title": "SYSIBM.SYSTRIGGERS catalog table",
       "url": "https://www.ibm.com/docs/en/db2-for-zos/13.0.0?topic=tables-systriggers"

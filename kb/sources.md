@@ -4,6 +4,13 @@ All research in this knowledge base is derived from IBM documentation. `source_i
 
 Reviewed: **2026-09-03**. Product path: **Db2 13 for z/OS** unless noted.
 
+## Manual indexes
+
+- `ibm-utility-guide-pdf` — [Db2 13 for z/OS Utility Guide and Reference](https://www.ibm.com/docs/en/SSEPEK_13.0.0/pdf/db2z_13_ugrefbook.pdf)
+
+See the [manual review](../docs/history/reviews/manual-indexes.md) for editions,
+page numbering, scope and how to refresh the indexes.
+
 ## Release and compatibility
 
 - `ibm-fl509` — [Function level 509 (PH70028 - April 2026)](https://www.ibm.com/docs/en/db2-for-zos/13.0.0?topic=levels-function-level-509)

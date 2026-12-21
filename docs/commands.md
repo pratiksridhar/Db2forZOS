@@ -1,6 +1,7 @@
 # Command reference
 
-Every tool runs from the repository root with Python 3.10+ and the standard library.
+Run from the repository root with Python 3.10+. Offline lookups use the standard library.
+The optional [PDF indexer](history/reviews/manual-indexes.md#rebuild-from-ibm-pdfs) needs pypdf.
 `qa.py validate-case` and the test suite also need `requirements-dev.txt`. **No
 command connects to Db2 or executes SQL.** Each tool prints full options with
 `--help`; this page says which tool owns which job.
@@ -89,17 +90,31 @@ python3 tools/qa.py status generated/qa1
 | `show OBJECT ID [--json]` | One clause or rule |
 | `rules OBJECT [--tag TAG]` | Cross-clause rules |
 | `dimensions OBJECT` | Suggested coverage dimensions |
-| `search TEXT` | Clauses, rules, dimensions and sources |
+| `utilities [NAME] [--type online\|stand-alone] [--package core\|suite]` | List [utilities](../kb/utilities.md) or show one chapter and its topics |
+| `statements [PREFIX]` | SQL Reference statement headings and corresponding CREATE inventory keys |
+| `search TEXT` | Clauses, rules, dimensions, sources, utility summaries and manual headings |
 | `sources` | Official IBM sources |
 | `trigger-statements basic\|direct\|nested\|excluded\|controls\|ddl\|syntax [--statement S] [--activation A] [--json]` | Trigger-body statement matrix |
 
 ```sh
+python3 tools/kb.py utilities --type online --package core
+python3 tools/kb.py utilities "CHECK DATA" --json
+python3 tools/kb.py statements "CREATE PROCEDURE"
+python3 tools/kb.py search "pending definition changes"
 python3 tools/kb.py clauses tablespace
 python3 tools/kb.py show table identity-cardinality --json
 python3 tools/kb.py rules table --tag implicit
 python3 tools/kb.py trigger-statements nested --activation BEFORE
 python3 tools/kb.py search "WITHOUT OVERLAPS"
 ```
+
+`utilities` matches an exact name, ignoring case. An unknown name exits 1.
+Filters and statement prefixes with no matches return an empty list and exit 0.
+All three lookups support `--json`. Manual results include printed page, PDF
+page, edition and a page URL. Search covers headings and summaries, not the
+PDF body. The SQL index uses the **2022 archival edition**. Check the
+[manual review](history/reviews/manual-indexes.md) before assuming current syntax
+or interpreting a CREATE link as validation coverage.
 
 ## agent.py: legacy recipe layer
 

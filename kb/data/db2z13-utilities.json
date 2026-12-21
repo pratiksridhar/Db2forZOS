@@ -1,0 +1,197 @@
+{
+  "source_refs": [
+    "ibm-utility-guide-pdf"
+  ],
+  "utilities": {
+    "BACKUP SYSTEM": {
+      "type": "online",
+      "package": "suite",
+      "summary": "Use DFSMShsm to take a system-level backup of a subsystem or data sharing group."
+    },
+    "CATMAINT": {
+      "type": "online",
+      "package": "core",
+      "summary": "Update the catalog for migration, a required catalog level or a directed conversion."
+    },
+    "CHECK DATA": {
+      "type": "online",
+      "package": "suite",
+      "summary": "Check referential and table check constraints and consistency with LOB or XML spaces."
+    },
+    "CHECK INDEX": {
+      "type": "online",
+      "package": "suite",
+      "summary": "Compare index entries with the data they index and report inconsistencies."
+    },
+    "CHECK LOB": {
+      "type": "online",
+      "package": "suite",
+      "summary": "Identify structural defects and invalid LOB values in a LOB table space."
+    },
+    "COPY": {
+      "type": "online",
+      "package": "suite",
+      "summary": "Create recovery image copies of eligible table spaces, indexes or partitions."
+    },
+    "COPYTOCOPY": {
+      "type": "online",
+      "package": "suite",
+      "summary": "Make additional image copies from existing image copies, including eligible inline copies."
+    },
+    "DIAGNOSE": {
+      "type": "online",
+      "package": "core",
+      "summary": "Collect utility diagnostic information only under IBM Support direction."
+    },
+    "EXEC SQL": {
+      "type": "online",
+      "package": "suite",
+      "summary": "Declare a cursor or execute dynamic SQL in a utility job, including for the LOAD cross-loader."
+    },
+    "LISTDEF": {
+      "type": "online",
+      "package": "core",
+      "summary": "Define reusable lists of database objects for other utility statements."
+    },
+    "LOAD": {
+      "type": "online",
+      "package": "suite",
+      "summary": "Add or replace table data and build or extend indexes."
+    },
+    "MERGECOPY": {
+      "type": "online",
+      "package": "suite",
+      "summary": "Combine incremental image copies, optionally with a full copy to make a new full copy."
+    },
+    "MODIFY RECOVERY": {
+      "type": "online",
+      "package": "suite",
+      "summary": "Delete obsolete recovery records from SYSIBM.SYSCOPY and SYSIBM.SYSLGRNX."
+    },
+    "MODIFY STATISTICS": {
+      "type": "online",
+      "package": "suite",
+      "summary": "Delete selected statistics history records from the catalog."
+    },
+    "OPTIONS": {
+      "type": "online",
+      "package": "core",
+      "summary": "Set utility processing options for a job step, including preview and list error handling."
+    },
+    "QUIESCE": {
+      "type": "online",
+      "package": "core",
+      "summary": "Establish a consistent recovery point for a table space, partition or set of objects."
+    },
+    "REBUILD INDEX": {
+      "type": "online",
+      "package": "suite",
+      "summary": "Reconstruct indexes or index partitions from their underlying table data."
+    },
+    "RECOVER": {
+      "type": "online",
+      "package": "suite",
+      "summary": "Recover objects to the current state or a previous point in time using copies, logs or backout."
+    },
+    "REORG INDEX": {
+      "type": "online",
+      "package": "suite",
+      "summary": "Reorganize an index space to reclaim fragmented space and improve access."
+    },
+    "REORG TABLESPACE": {
+      "type": "online",
+      "package": "suite",
+      "summary": "Reorganize data, reclaim space or materialize eligible pending definition changes."
+    },
+    "REPAIR": {
+      "type": "online",
+      "package": "core",
+      "summary": "Inspect or correct data and database definitions. Incorrect use can damage data."
+    },
+    "REPORT": {
+      "type": "online",
+      "package": "core",
+      "summary": "Identify related table spaces or report recovery information for objects."
+    },
+    "RESTORE SYSTEM": {
+      "type": "online",
+      "package": "suite",
+      "summary": "Recover a subsystem or data sharing group to a prior point using a system-level backup."
+    },
+    "RUNSTATS": {
+      "type": "online",
+      "package": "suite",
+      "summary": "Gather table space, index or partition statistics for access path selection and analysis."
+    },
+    "STOSPACE": {
+      "type": "online",
+      "package": "suite",
+      "summary": "Update catalog space allocation figures for storage groups and related table spaces and indexes."
+    },
+    "TEMPLATE": {
+      "type": "online",
+      "package": "core",
+      "summary": "Define data set naming and allocation rules for utility processing."
+    },
+    "UNLOAD": {
+      "type": "online",
+      "package": "suite",
+      "summary": "Copy data to sequential data sets in external formats suitable for LOAD, leaving source rows intact."
+    },
+    "DSNJCNVB": {
+      "type": "stand-alone",
+      "package": "core",
+      "summary": "Convert a bootstrap data set (BSDS) for up to 93 active log data sets per log copy. Db2 must be down."
+    },
+    "DSNJCNVU": {
+      "type": "stand-alone",
+      "package": "core",
+      "summary": "Convert a BSDS for increased log capacity available at FL 508. Check DSNJU004 first. Db2 must be down."
+    },
+    "DSNJLOGF": {
+      "type": "stand-alone",
+      "package": "core",
+      "summary": "Preformat new, empty active log data sets before bringing them online."
+    },
+    "DSNJU003": {
+      "type": "stand-alone",
+      "package": "core",
+      "summary": "Change log inventory, checkpoint or conditional restart records in the BSDS."
+    },
+    "DSNJU004": {
+      "type": "stand-alone",
+      "package": "core",
+      "summary": "Print the log map, including active and archive log data set names and log positions."
+    },
+    "DSNJU008": {
+      "type": "stand-alone",
+      "package": "core",
+      "summary": "Print the compression dictionary data set (CDDS)."
+    },
+    "DSN1COMP": {
+      "type": "stand-alone",
+      "package": "core",
+      "summary": "Estimate compression savings for table spaces, including LOB spaces, and indexes."
+    },
+    "DSN1COPY": {
+      "type": "stand-alone",
+      "package": "core",
+      "summary": "Copy Db2 data sets, check pages or translate object identifiers (OBIDs)."
+    },
+    "DSN1LOGP": {
+      "type": "stand-alone",
+      "package": "core",
+      "summary": "Format recovery log records for detail or summary reports."
+    },
+    "DSN1PRNT": {
+      "type": "stand-alone",
+      "package": "core",
+      "summary": "Print table space or index pages from supported VSAM, sequential or image copy data sets."
+    },
+    "DSN1SDMP": {
+      "type": "stand-alone",
+      "package": "core",
+      "summary": "Collect selective dumps or trace records for specified Db2 events with IBM Support guidance."
+    }
+  }
+}

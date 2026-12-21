@@ -4,6 +4,12 @@ Dated reviews in [reviews/](reviews/) and the [campaign source review](source-re
 record exactly what was checked against which IBM edition. They are history: later
 changes do not re-certify them.
 
+## 2026-12-21 — Db2 13 utilities and manual indexes
+
+Find [utilities](../../kb/utilities.md) by name, type or package with `kb.py utilities`.
+Use `kb.py statements` to locate SQL statement headings and `kb.py search` to
+search both manuals. See the [source editions and coverage review](reviews/manual-indexes.md).
+
 ## 2026-10-11: ALTER TABLE and delete rules follow the SQL Reference
 
 ALTER TABLE parsing and lint now follow the SQL Reference: optional ADD before a first key,

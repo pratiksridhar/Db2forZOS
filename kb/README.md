@@ -40,6 +40,9 @@ The JSON is deliberately a normalized test model, not a replacement SQL parser. 
 | Path | Purpose |
 |---|---|
 | [sources.md](sources.md) | Source IDs, URLs and citation policy |
+| [utilities.md](utilities.md) | Online and stand-alone utilities, packaging, invocation and checks for DDL recreation |
+| [Utility inventory](data/db2z13-utilities.json) and [guide index](data/db2z13-utility-guide.json) | Utility purposes and printed page locations |
+| [SQL Reference index](data/db2z13-sql-reference.json) | Archival statement and topic locations, with [edition and scope](../docs/history/reviews/manual-indexes.md) |
 | [object-model.md](object-model.md) | Physical/logical hierarchy, dependency order, and implicit creation paths |
 | [syntax-notation.md](syntax-notation.md) | Notation used in the hand-written grammar summaries |
 | [objects/stogroup.md](objects/stogroup.md) | `CREATE STOGROUP` concepts and syntax |
@@ -83,6 +86,9 @@ mapping, not that nothing is checked.
 
 From the repository root:
 
+- **By utility:** `python3 tools/kb.py utilities "CHECK INDEX"` lists the chapter and topic pages.
+- **By statement:** `python3 tools/kb.py statements CREATE` shows SQL Reference headings
+  alongside links to explicit CREATE inventory forms. Check the displayed edition.
 - **By clause name:** `python3 tools/kb.py search LOCKSIZE` gives the object and ID;
   `python3 tools/kb.py show tablespace locksize` prints it; then
   `grep -n -i LOCKSIZE kb/objects/tablespace.md` finds the chapter text.

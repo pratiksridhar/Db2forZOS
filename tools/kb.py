@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Query the normalized Db2 for z/OS CREATE DDL knowledge base."""
+"""Query the Db2 13 for z/OS knowledge base and manual indexes."""
 
 from __future__ import annotations
 
 import argparse
+from itertools import groupby
 import json
 import sys
 from pathlib import Path
@@ -226,6 +227,119 @@ def searchable_text(value: Any) -> str:
     return str(value)
 
 
+def read_index(path: Path) -> dict[str, Any]:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        raise SystemExit(f"Cannot read index {path}: {error}") from error
+
+
+def page_reference(data: dict, book: dict, entry: dict) -> dict:
+    source = book["source_ref"]
+    if source not in data["sources"]:
+        raise SystemExit(f"Manual source {source!r} is missing from the selected KB.")
+    url = book.get("edition_url") or data["sources"][source]["url"]
+    pdf_page = entry["page"] + book["pdf_page_offset"]
+    return {
+        **entry, "source_ref": source, "edition": book["edition"],
+        "pdf_page": pdf_page, "url": f"{url}#page={pdf_page}",
+    }
+
+
+def utility_rows(data: dict, book: dict) -> Iterable[dict]:
+    utilities = read_index(paths.UTILITIES)["utilities"]
+    for _, group in groupby(book["entries"], key=lambda row: row["section"]):
+        entry = next(group)
+        # Four stand-alone chapter titles also give a parenthesized description.
+        name = entry["title"].split(" (", 1)[0]
+        if name in utilities:
+            yield {"name": name, **utilities[name], **page_reference(data, book, entry)}
+
+
+def command_utilities(data: dict[str, Any], args: argparse.Namespace) -> None:
+    book = read_index(paths.UTILITY_GUIDE)
+    rows = list(utility_rows(data, book))
+    if args.name:
+        name = " ".join(args.name.upper().split())
+        rows = [row for row in rows if row["name"] == name]
+        if not rows:
+            raise SystemExit(f"Unknown utility {args.name!r}. Use 'utilities' to list names.")
+    if args.type:
+        rows = [row for row in rows if row["type"] == args.type]
+    if args.package:
+        rows = [row for row in rows if row["package"] == args.package]
+    if args.name and rows:
+        rows[0]["topics"] = [
+            page_reference(data, book, entry) for entry in book["entries"]
+            if entry["section"] == rows[0]["section"] and entry["title"] != rows[0]["title"]
+        ]
+    if args.as_json:
+        emit_json(rows)
+        return
+    print(f"Utility Guide and Reference ({book['edition']})")
+    print_rows(
+        ["UTILITY", "TYPE", "PACKAGE", "PRINT", "PDF", "PURPOSE"],
+        ((r["name"], r["type"], r["package"], r["page"], r["pdf_page"], r["summary"]) for r in rows),
+    )
+    if args.name and rows:
+        row = rows[0]
+        print(f"{row['section']}  {row['url']}")
+        if row["topics"]:
+            print_rows(["PRINT", "PDF", "TOPIC"],
+                       ((t["page"], t["pdf_page"], t["title"]) for t in row["topics"]))
+
+
+def statement_rows(data: dict, book: dict) -> Iterable[dict]:
+    # The inventory uses a comma for the deprecated external SQL procedure form.
+    objects = {
+        name.replace(", deprecated)", ") (deprecated)"): key
+        for key, obj in data["objects"].items() for name in obj["statements"]
+    }
+    # Skip the chapter introduction, invocation topics and SQL comments.
+    started = False
+    for entry in book["entries"]:
+        if entry["section"] != "Chapter 7":
+            continue
+        if entry["title"] == "ALLOCATE CURSOR":
+            started = True
+        if started:
+            yield {**page_reference(data, book, entry), "create_object": objects.get(entry["title"])}
+
+
+def command_statements(data: dict[str, Any], args: argparse.Namespace) -> None:
+    book = read_index(paths.SQL_REFERENCE)
+    rows = [row for row in statement_rows(data, book)
+            if row["title"].casefold().startswith(args.prefix.casefold())]
+    if args.as_json:
+        emit_json(rows)
+        return
+    print(f"SQL Reference ({book['edition']}) • Chapter 7 headings • CREATE links indicate inventory only")
+    print_rows(["STATEMENT", "PRINT", "PDF", "CREATE OBJECT"],
+               ((r["title"], r["page"], r["pdf_page"], r["create_object"] or "-") for r in rows))
+
+
+def manual_matches(data: dict, needle: str) -> Iterable[dict]:
+    for label, path in (("utilities", paths.UTILITY_GUIDE), ("sql", paths.SQL_REFERENCE)):
+        book = read_index(path)
+        if book["source_ref"] not in data["sources"]:
+            continue  # A custom --data inventory can omit either manual.
+        summaries = {}
+        if path == paths.UTILITY_GUIDE:
+            summaries = {r["title"]: r["summary"] for r in utility_rows(data, book)}
+        for entry in book["entries"]:
+            title = entry["title"]
+            summary = summaries.get(title)
+            description = f"{title} — {summary}" if summary else title
+            if needle in description.casefold():
+                ref = page_reference(data, book, entry)
+                yield {
+                    "object": label, "kind": "utility" if summary else "topic",
+                    "id": entry["section"],
+                    "text": f"{description} ({ref['edition']}, p. {entry['page']}, PDF {ref['pdf_page']})",
+                    **ref,
+                }
+
+
 def command_search(data: dict[str, Any], args: argparse.Namespace) -> None:
     needle = args.query.casefold()
     matches: list[dict[str, Any]] = []
@@ -261,6 +375,7 @@ def command_search(data: dict[str, Any], args: argparse.Namespace) -> None:
                     "text": source["title"],
                 }
             )
+    matches.extend(manual_matches(data, needle))
     if args.as_json:
         emit_json(matches)
         return
@@ -450,7 +565,19 @@ def build_parser() -> argparse.ArgumentParser:
     add_json_option(dimensions)
     dimensions.set_defaults(handler=command_dimensions)
 
-    search = commands.add_parser("search", help="search clauses, rules, dimensions, and sources")
+    utilities = commands.add_parser("utilities", help="list utilities or show one utility and its topics")
+    utilities.add_argument("name", nargs="?", help="exact name, e.g. 'CHECK DATA'")
+    utilities.add_argument("--type", choices=("online", "stand-alone"))
+    utilities.add_argument("--package", choices=("core", "suite"), help="packaging for general use")
+    add_json_option(utilities)
+    utilities.set_defaults(handler=command_utilities)
+
+    statements = commands.add_parser("statements", help="list SQL Reference statement headings")
+    statements.add_argument("prefix", nargs="?", default="", help="case-insensitive statement prefix")
+    add_json_option(statements)
+    statements.set_defaults(handler=command_statements)
+
+    search = commands.add_parser("search", help="search clauses, rules, dimensions, sources and manual topics")
     search.add_argument("query")
     add_json_option(search)
     search.set_defaults(handler=command_search)
