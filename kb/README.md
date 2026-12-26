@@ -1,6 +1,7 @@
 # IBM-derived reference
 
-Everything under `kb/` comes from official IBM Db2 13 for z/OS documentation:
+Everything under `kb/` comes from official IBM Db2 13 for z/OS documentation, except
+the Db2 12 entries in the [function-level catalog](function-level-catalog.md), which come from IBM's Db2 12 pages:
 chapters for people, normalized JSON for tools, and the source manifest that
 every rule cites. Test machinery lives in [qa/](../qa/README.md); workflows in
 [docs/](../docs/README.md).
@@ -17,7 +18,7 @@ This repository is a test-authoring knowledge base for validating DDL that RC/Qu
 - triggers, including basic and advanced definitions plus their complete body-statement matrix
 - procedures, including native SQL, external, and deprecated external SQL compatibility definitions
 
-The baseline is **IBM Db2 13 for z/OS documentation**, reviewed on **2026-09-03** through function level **V13R1M509**. The knowledge base records function-level and application-compatibility gates at the rule where they matter; it does not assume that every Db2 13 subsystem has activated the latest function level.
+The baseline is **IBM Db2 13 for z/OS documentation**, reviewed on **2026-09-03** through function level **V13R1M509**. The knowledge base records function-level and application-compatibility gates at the rule where they matter; it does not assume that every Db2 13 subsystem has activated the latest function level. The function-level chapters were updated for V13R1M510 on 2026-12-26; the object chapters have not been rereviewed at that level.
 
 Only official IBM documentation is used. Every normalized rule has one or more source IDs that resolve in [sources.md](sources.md).
 
@@ -55,12 +56,14 @@ The JSON is deliberately a normalized test model, not a replacement SQL parser. 
 | [objects/procedure.md](objects/procedure.md) | Native SQL, external, and deprecated external SQL `CREATE PROCEDURE` forms |
 | [trigger-body-statements.md](trigger-body-statements.md) | Direct-body, SQL control, 35 supported nested, and 34 excluded nested statement families |
 | [dialect-traps.md](dialect-traps.md) | Other-dialect habits that produce invalid Db2 for z/OS DDL, with the checker rule for each |
-| [function-levels.md](function-levels.md) | Db2 13 function levels 100 and 500-509, APPLCOMPAT gates, default changes and deprecations |
+| [function-levels.md](function-levels.md) | Db2 13 function levels 100 and 500-510, APPLCOMPAT gates, default changes and deprecations |
+| [function-level-catalog.md](function-level-catalog.md) | Every released Db2 12 and Db2 13 function level: dates, catalog levels, APARs, PTFs and PRDIDs |
 | [catalog-verification.sql](catalog-verification.sql) | Catalog queries for semantic validation after DDL execution |
 | [data/db2z13-create-ddl.json](data/db2z13-create-ddl.json) | Normalized clause, rule, dimension, and source index |
 | [data/db2z13-trigger-body-statements.json](data/db2z13-trigger-body-statements.json) | Trigger statement syntax and support matrix |
 | [data/db2z13-ddl-checks.json](data/db2z13-ddl-checks.json) | Static check rules with severities, KB rule references and IBM sources |
 | [data/db2z13-function-levels.json](data/db2z13-function-levels.json) | Function-level and APPLCOMPAT gate data used by `lint` and `diff` |
+| [data/db2z12-function-levels.json](data/db2z12-function-levels.json) | Db2 12 function-level release inventory |
 | [data/db2z13-catalog-columns.json](data/db2z13-catalog-columns.json) | Verified catalog column names/types that generated queries may select; `qa.py snapshot` types exported values by them |
 
 ## Object cross-reference

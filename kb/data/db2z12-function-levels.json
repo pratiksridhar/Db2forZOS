@@ -1,0 +1,211 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Db2 12 for z/OS function levels",
+  "reviewed": "2026-12-26",
+  "authority": "Official IBM Db2 12 for z/OS function-level pages and enabling APAR records. Release inventory only: Db2 12 syntax is not a source for Db2 13 DDL rules.",
+  "source_refs": [
+    "ibm-db2-12-function-levels",
+    "ibm-db2-12-related-levels",
+    "ibm-db2-12-prdid"
+  ],
+  "levels": [
+    {
+      "id": "V12R1M100",
+      "label": "FL 100",
+      "release": "2016-10",
+      "catalog_level": "V12R1M500",
+      "enabling_apar": null,
+      "enabling_ptf": null,
+      "apar_closed": null,
+      "prdid": "DSN12010",
+      "source_ref": "ibm-v12-fl100",
+      "capabilities": [
+        "Virtual storage enhancements",
+        "Optimization enhancements",
+        "Subsystem parameters",
+        "Various new-function APARs"
+      ]
+    },
+    {
+      "id": "V12R1M500",
+      "label": "FL 500",
+      "release": "2016-10",
+      "catalog_level": "V12R1M500",
+      "enabling_apar": null,
+      "enabling_ptf": null,
+      "apar_closed": null,
+      "prdid": "DSN12015",
+      "source_ref": "ibm-v12-fl500",
+      "capabilities": [
+        "Application enablement in the Db2 12 initial release",
+        "Administrator function in the Db2 12 initial release",
+        "Query performance in the Db2 12 initial release",
+        "OLTP performance in the Db2 12 initial release",
+        "Subsystem parameter changes in function level 500",
+        "Command changes in function level 500",
+        "SQL statement changes in Db2 12 function level 500",
+        "Utility changes in function level 500"
+      ]
+    },
+    {
+      "id": "V12R1M501",
+      "label": "FL 501",
+      "release": "2017-05",
+      "catalog_level": "V12R1M500",
+      "enabling_apar": "PI70535",
+      "enabling_ptf": "UI45986",
+      "apar_closed": "2017-03-28",
+      "prdid": "DSN12015",
+      "source_ref": "ibm-v12-fl501",
+      "capabilities": [
+        "The LISTAGG built-in function"
+      ]
+    },
+    {
+      "id": "V12R1M502",
+      "label": "FL 502",
+      "release": "2018-05",
+      "catalog_level": "V12R1M502",
+      "enabling_apar": "PI95511",
+      "enabling_ptf": "UI55093",
+      "apar_closed": "2018-04-26",
+      "prdid": "DSN12015",
+      "source_ref": "ibm-v12-fl502",
+      "capabilities": [
+        "Key label management for z/OS DFSMS data set encryption (PI90288)",
+        "Explicit casting of numeric values to GRAPHIC or VARGRAPHIC (PI88790)",
+        "Db2 12 migration process changes"
+      ]
+    },
+    {
+      "id": "V12R1M503",
+      "label": "FL 503",
+      "release": "2018-10",
+      "catalog_level": "V12R1M503",
+      "enabling_apar": "PH00506",
+      "enabling_ptf": "UI58434",
+      "apar_closed": "2018-09-11",
+      "prdid": "DSN12015",
+      "source_ref": "ibm-v12-fl503",
+      "capabilities": [
+        "Enablement for replication of system-period temporal tables and generated expression columns",
+        "Console message for catalog level or function level change",
+        "Temporal auditing (PI95480)"
+      ]
+    },
+    {
+      "id": "V12R1M504",
+      "label": "FL 504",
+      "release": "2019-04",
+      "catalog_level": "V12R1M503",
+      "enabling_apar": "PH07672",
+      "enabling_ptf": "UI61476",
+      "apar_closed": "2019-02-25",
+      "prdid": "DSN12015",
+      "source_ref": "ibm-v12-fl504",
+      "capabilities": [
+        "IBM z14 Huffman compression (PH04424)",
+        "Prevent creation of new deprecated objects (PH02873)",
+        "Newly supported built-in functions with IBM Db2 Analytics Accelerator (PH00224)",
+        "New SQL syntax alternatives for special registers and NULL predicates (PH02646)"
+      ]
+    },
+    {
+      "id": "V12R1M505",
+      "label": "FL 505",
+      "release": "2019-06",
+      "catalog_level": "V12R1M505",
+      "enabling_apar": "PH09191",
+      "enabling_ptf": "UI63807",
+      "apar_closed": "2019-06-21",
+      "prdid": "DSN12015",
+      "source_ref": "ibm-v12-fl505",
+      "capabilities": [
+        "Improved Hybrid Transactional Analytical Processing performance (PI98630)",
+        "Rebind phase-in for packages that are being used for execution (PH12186)",
+        "New built-in functions for encryption and decryption with key labels (PH09506)",
+        "Improved support for DECFLOAT columns (PH09797)",
+        "Improved RUNSTATS performance with automatic page sampling by default (PH07220)",
+        "Temporal and archive transparency support for WHEN clause on triggers (PH09794)"
+      ]
+    },
+    {
+      "id": "V12R1M506",
+      "label": "FL 506",
+      "release": "2019-10",
+      "catalog_level": "V12R1M505",
+      "enabling_apar": "PH16829",
+      "enabling_ptf": "UI65948",
+      "apar_closed": "2019-10-18",
+      "prdid": "DSN12015",
+      "source_ref": "ibm-v12-fl506",
+      "capabilities": [
+        "Alternative function names support (PH14712)",
+        "Support for implicitly dropping explicitly created UTS and LOB table spaces (PH14452)"
+      ]
+    },
+    {
+      "id": "V12R1M507",
+      "label": "FL 507",
+      "release": "2020-06",
+      "catalog_level": "V12R1M507",
+      "enabling_apar": "PH24371",
+      "enabling_ptf": "UI70063",
+      "apar_closed": "2020-06-15",
+      "prdid": "DSN12015",
+      "source_ref": "ibm-v12-fl507",
+      "capabilities": [
+        "Application granularity for locking limits (NUMLKUS and NUMLKTS) (PH15342)",
+        "Deletion of old statistics when using profiles (PH16345)",
+        "CREATE OR REPLACE for procedures (PH24324)",
+        "Newly supported passthrough-only expressions with IBM Db2 Analytics Accelerator (PH23042)"
+      ]
+    },
+    {
+      "id": "V12R1M508",
+      "label": "FL 508",
+      "release": "2020-10",
+      "catalog_level": "V12R1M507",
+      "enabling_apar": "PH29392",
+      "enabling_ptf": "UI71867",
+      "apar_closed": "2020-10-01",
+      "prdid": "DSN12015",
+      "source_ref": "ibm-v12-fl508",
+      "capabilities": [
+        "Migration of multi-table table spaces to partition-by-growth universal table spaces (UTS) (PH27370, PH27658, PH27659, PH27660, PH27661, PH27662, PH27663)",
+        "FTB support for non-unique indexes (PH30978)"
+      ]
+    },
+    {
+      "id": "V12R1M509",
+      "label": "FL 509",
+      "release": "2021-02",
+      "catalog_level": "V12R1M509",
+      "enabling_apar": "PH33015",
+      "enabling_ptf": "UI73836",
+      "apar_closed": "2021-02-05",
+      "prdid": "DSN12015",
+      "source_ref": "ibm-v12-fl509",
+      "capabilities": [
+        "Support for tamper-proof audit policies (PH31180)",
+        "High availability for accelerator-only tables (PH30574)",
+        "Specify a compression algorithm at the table, table space, or partition level (PH31729, PH31730, PH31731)",
+        "Temporal RI allows UPDATE or DELETE on the parent table (PH30208)"
+      ]
+    },
+    {
+      "id": "V12R1M510",
+      "label": "FL 510",
+      "release": "2021-04",
+      "catalog_level": "V12R1M509",
+      "enabling_apar": "PH33727",
+      "enabling_ptf": "UI75149",
+      "apar_closed": "2021-04-28",
+      "prdid": "DSN12015",
+      "source_ref": "ibm-v12-fl510",
+      "capabilities": [
+        "No new capabilities. Activation checks that Db2 12 is ready to migrate to Db2 13: all Db2 12 function levels activated, catalog at V12R1M509, and recently used packages rebound recently enough"
+      ]
+    }
+  ]
+}

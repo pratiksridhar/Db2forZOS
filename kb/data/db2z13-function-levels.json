@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "title": "Db2 13 for z/OS function levels and APPLCOMPAT gates that affect DDL",
-  "reviewed": "2026-10-10",
+  "reviewed": "2026-12-26",
   "authority": "Official IBM Db2 13 for z/OS documentation only: the function-level pages, the V12R1Mnnn/V13R1Mnnn APPLCOMPAT tables, the APPLCOMPAT incompatibility list, the Db2 13 incompatible-changes list and the Db2 13 deprecation list. Capability titles are IBM's; DDL notes are summaries with source IDs.",
   "how_gates_work": [
     "A function level (FL) activates capabilities subsystem-wide. Activating a level also activates every lower level.",
@@ -15,7 +15,9 @@
     "ibm-applcompat-v12",
     "ibm-applcompat-incompatible",
     "ibm-db2-13-incompatible",
-    "ibm-db2-13-deprecated"
+    "ibm-db2-13-deprecated",
+    "ibm-db2-13-catalog-levels",
+    "ibm-db2-13-prdid"
   ],
   "levels": [
     {
@@ -24,17 +26,39 @@
       "release": "2022-05",
       "catalog_level": "V13R1M100",
       "enabling_apar": null,
+      "enabling_ptf": null,
+      "apar_closed": null,
+      "prdid": "DSN13010",
       "source_ref": "ibm-fl100",
       "capabilities": [
         "Index look-aside optimization",
         "Sort optimization",
         "Expanded SORTL usage with learning from execution (IBM z15)",
-        "Improved locking and cross-partition search for INSERT to PBG table spaces",
-        "Reduced ECSA storage for IFI buffers",
-        "Column names longer than 30 bytes",
-        "Relative page numbering for new PBR table spaces (PAGESET_PAGENUM default RELATIVE)",
+        "Improved locking for INSERT to partition-by-growth (PBG) table spaces",
+        "Improved cross-partition search for INSERT to PBG table spaces",
+        "Reduced agent local below-the-bar (BTB) storage",
+        "DBAT availability improvements",
+        "Improved performance when using external security",
+        "Reduced ECSA storage use for distributed data facility (DDF) processing",
+        "Improved storage monitoring and contraction",
+        "Dynamic management of CF lock storage by IRLM",
+        "Improved Db2 installation and migration process for customizing the amount of private storage for IRLM locks",
+        "Memory usage reduced for REBIND with APREUSE",
+        "Partition range support in IFCID 306 for users of replication applications",
+        "EDITPROC support in IFCID 306 for users of nonproxy mode replication applications",
+        "Relative page numbering for new PBR table spaces",
         "Improved default statistics collection granularity",
-        "Enhanced space-level recovery with the RECOVER utility"
+        "REPAIR utility WRITELOG for decompression dictionaries",
+        "Enhanced space-level recovery with the RECOVER utility",
+        "Column names longer than 30 bytes",
+        "Db2 support for z/OS continuous compliance",
+        "More concurrent open data sets in z/OS 2.5",
+        "More efficient cleanup for above-the-bar storage",
+        "Index page split instrumentation enhancements",
+        "Accounting information on the longest wait times for common suspension types",
+        "IBM z16 group buffer pool (GBP) residency time",
+        "Subsystem parameter simplification",
+        "Various new-function APARs"
       ],
       "ddl_notes": [
         {
@@ -74,6 +98,9 @@
       "release": "2022-05",
       "catalog_level": "V13R1M100",
       "enabling_apar": null,
+      "enabling_ptf": null,
+      "apar_closed": null,
+      "prdid": "DSN13011",
       "source_ref": "ibm-fl500",
       "capabilities": [
         "Increased flexibility for package ownership",
@@ -137,6 +164,9 @@
       "release": "2022-05",
       "catalog_level": "V13R1M501",
       "enabling_apar": null,
+      "enabling_ptf": null,
+      "apar_closed": null,
+      "prdid": "DSN13012",
       "source_ref": "ibm-fl501",
       "capabilities": [
         "Allow applications to specify a deadlock resolution priority",
@@ -162,6 +192,9 @@
       "release": "2022-10",
       "catalog_level": "V13R1M501",
       "enabling_apar": "PH47891",
+      "enabling_ptf": "UI82834",
+      "apar_closed": "2022-10-13",
+      "prdid": "DSN13013",
       "source_ref": "ibm-fl502",
       "capabilities": [
         "Db2 controlled sysplex workload balancing (PH48253)",
@@ -182,6 +215,9 @@
       "release": "2023-02",
       "catalog_level": "V13R1M501",
       "enabling_apar": "PH51469",
+      "enabling_ptf": "UI90502",
+      "apar_closed": "2023-02-13",
+      "prdid": "DSN13014",
       "source_ref": "ibm-fl503",
       "capabilities": [
         "New default values in existing rows for added ROW CHANGE TIMESTAMP columns (PH51185)",
@@ -205,6 +241,9 @@
       "release": "2023-10",
       "catalog_level": "V13R1M504",
       "enabling_apar": "PH54919",
+      "enabling_ptf": "UI94082",
+      "apar_closed": "2023-10-19",
+      "prdid": "DSN13015",
       "source_ref": "ibm-fl504",
       "capabilities": [
         "Minimized impact of invalidated packages with statement-level invalidation (PH55497)",
@@ -230,6 +269,9 @@
       "release": "2024-04",
       "catalog_level": "V13R1M505",
       "enabling_apar": "PH59534",
+      "enabling_ptf": "UI96498",
+      "apar_closed": "2024-04-12",
+      "prdid": "DSN13016",
       "source_ref": "ibm-fl505",
       "capabilities": [
         "New token-based authentication capability (PH55599)",
@@ -254,6 +296,9 @@
       "release": "2024-10",
       "catalog_level": "V13R1M505",
       "enabling_apar": "PH62635",
+      "enabling_ptf": "UI98821",
+      "apar_closed": "2024-10-18",
+      "prdid": "DSN13017",
       "source_ref": "ibm-fl506",
       "capabilities": [
         "Non-disruptive clearing of data partitions with LOAD (PH62543)",
@@ -291,6 +336,9 @@
       "release": "2025-04",
       "catalog_level": "V13R1M507",
       "enabling_apar": "PH64907",
+      "enabling_ptf": "UO02811",
+      "apar_closed": "2025-04-15",
+      "prdid": "DSN13018",
       "source_ref": "ibm-fl507",
       "capabilities": [
         "Online conversion of table partitioning from PBR to PBG (PH64949, PH64950)",
@@ -337,6 +385,9 @@
       "release": "2025-10",
       "catalog_level": "V13R1M508",
       "enabling_apar": "PH66983",
+      "enabling_ptf": "UO05391",
+      "apar_closed": "2025-10-17",
+      "prdid": "DSN13019",
       "source_ref": "ibm-fl508",
       "capabilities": [
         "BLOCKING_THREADS table function enhancements (PH67082)",
@@ -385,6 +436,9 @@
       "release": "2026-04",
       "catalog_level": "V13R1M509",
       "enabling_apar": "PH70028",
+      "enabling_ptf": "UO07568",
+      "apar_closed": "2026-04-22",
+      "prdid": "DSN1301A",
       "source_ref": "ibm-fl509",
       "capabilities": [
         "Converting Db2 catalog table spaces to UTS (PH70027)",
@@ -413,14 +467,51 @@
           "checker_rules": []
         }
       ]
+    },
+    {
+      "id": "V13R1M510",
+      "label": "FL 510",
+      "release": "2026-10",
+      "catalog_level": "V13R1M510",
+      "enabling_apar": "PH72548",
+      "enabling_ptf": "UO09994",
+      "apar_closed": "2026-10-14",
+      "prdid": "DSN1301B",
+      "source_ref": "ibm-fl510",
+      "capabilities": [
+        "Ownership transfer for more application objects (PH72585)",
+        "Transaction completion monitoring for triggers (PH72338)",
+        "Preparation for storing subsystem parameters in the Db2 catalog (PH72548)"
+      ],
+      "ddl_notes": [
+        {
+          "id": "fl510-transfer-ownership",
+          "summary": "TRANSFER OWNERSHIP accepts alias-designator, TRIGGER, TYPE and VARIABLE at APPLCOMPAT V13R1M510.",
+          "kb_clauses": [],
+          "checker_rules": [
+            "fl.applcompat-gate"
+          ]
+        },
+        {
+          "id": "fl510-trigger-urid",
+          "summary": "CREATE TRIGGER (basic) accepts REFERENCING UNIT_OF_RECOVERY_ID AS ur-identifier at APPLCOMPAT V13R1M510, not in BEFORE or INSTEAD OF triggers. The transaction-outcome record needs a z/OS log stream named in the LOG_STREAM_NAME subsystem parameter, which needs a Db2 restart to change.",
+          "kb_clauses": [
+            "trigger.referencing-row"
+          ],
+          "checker_rules": [
+            "fl.applcompat-gate"
+          ]
+        },
+        {
+          "id": "fl510-define-no-formats",
+          "summary": "The CATMAINT update to catalog level V13R1M510 sets existing DEFINE NO objects to reordered row format and 10-byte RBA/LRSN in SYSTABLEPART.FORMAT, SYSTABLEPART.RBA_FORMAT and SYSINDEXPART.RBA_FORMAT. It also adds SYSIBM.SYSTEM_INFO and SYSIBM.SYSTEM_INFO_H, reserved for future use. No CREATE-statement syntax changes.",
+          "kb_clauses": [],
+          "checker_rules": []
+        }
+      ]
     }
   ],
   "announced_levels": [
-    {
-      "id": "V13R1M510",
-      "evidence": "The V13R1Mnnn APPLCOMPAT table lists CREATE TRIGGER (basic) REFERENCING UNIT_OF_RECOVERY_ID AS ur-identifier at V13R1M510. No function level 510 page was published on the review date.",
-      "source_ref": "ibm-applcompat-v13"
-    },
     {
       "id": "V13R1M511",
       "evidence": "The Db2 13 deprecation table lists V13R1M511 as the level at which synonyms, hash-organized tables, non-UTS table spaces for base tables, index-controlled partitioning, basic row format, 6-byte RBA/LRSN page sets and SNA/VTAM can no longer be created or accessed.",
@@ -748,8 +839,17 @@
       "kb_clauses": [
         "trigger.referencing-row"
       ],
-      "source_ref": "ibm-applcompat-v13",
-      "note": "Listed in the APPLCOMPAT table; no FL 510 page existed on the review date."
+      "source_ref": "ibm-applcompat-v13"
+    },
+    {
+      "id": "transfer-ownership-more-objects",
+      "applcompat": "V13R1M510",
+      "statements": [
+        "TRANSFER OWNERSHIP"
+      ],
+      "syntax": "alias-designator | TRIGGER trigger-name | TYPE type-name | VARIABLE variable-name",
+      "kb_clauses": [],
+      "source_ref": "ibm-applcompat-v13"
     }
   ],
   "behavior_changes": [

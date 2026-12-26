@@ -4,6 +4,12 @@ Dated reviews in [reviews/](reviews/) and the [campaign source review](source-re
 record exactly what was checked against which IBM edition. They are history: later
 changes do not re-certify them.
 
+## 2026-12-26: Catalog of released function levels
+
+The [function-level catalog](../../kb/function-level-catalog.md) lists all 12 Db2 12 and 12 Db2 13
+levels. V13R1M510 moves from announced to released, `lint` gates its TRANSFER OWNERSHIP
+targets, and the FL 100 capability list now matches IBM's. See [the review](reviews/function-levels.md).
+
 ## 2026-12-21 — Db2 13 utilities and manual indexes
 
 Find [utilities](../../kb/utilities.md) by name, type or package with `kb.py utilities`.

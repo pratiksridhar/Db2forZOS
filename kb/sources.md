@@ -148,6 +148,7 @@ Reviewed 2026-10-10 for `tools/ddl.py lint`, `coverage`, `diff` and `bundle`. Se
 ## Function levels and application compatibility
 
 Reviewed 2026-10-10 for `kb/function-levels.md` and `kb/data/db2z13-function-levels.json`.
+Level facts and APPLCOMPAT V13R1M509-M510 rows rechecked 2026-12-26.
 
 - `ibm-db2-function-levels` — [Db2 13 function levels](https://www.ibm.com/docs/en/db2-for-zos/13.0.0?topic=db213-function-levels)
 - `ibm-fl100` — [Function level 100 (migration - May 2022)](https://www.ibm.com/docs/en/db2-for-zos/13.0.0?topic=levels-function-level-100-migration-may-2022)
@@ -160,11 +161,35 @@ Reviewed 2026-10-10 for `kb/function-levels.md` and `kb/data/db2z13-function-lev
 - `ibm-fl506` — [Function level 506](https://www.ibm.com/docs/en/db2-for-zos/13.0.0?topic=levels-function-level-506)
 - `ibm-fl507` — [Function level 507](https://www.ibm.com/docs/en/db2-for-zos/13.0.0?topic=levels-function-level-507)
 - `ibm-fl508` — [Function level 508](https://www.ibm.com/docs/en/db2-for-zos/13.0.0?topic=levels-function-level-508)
+- `ibm-fl510` — [Function level 510](https://www.ibm.com/docs/en/SSEPEK_13.0.0/wnew/src/tpc/db2z_fl_v13r1m510.html)
 - `ibm-applcompat-v13` — [V13R1Mnnn application compatibility levels](https://www.ibm.com/docs/en/db2-for-zos/13.0.0?topic=db213-v13r1mnnn-application-compatibility-levels)
 - `ibm-applcompat-v12` — [V12R1Mnnn application compatibility levels](https://www.ibm.com/docs/en/db2-for-zos/13.0.0?topic=db213-v12r1mnnn-application-compatibility-levels)
 - `ibm-applcompat-incompatible` — [Incompatible changes for APPLCOMPAT levels](https://www.ibm.com/docs/en/db2-for-zos/13.0.0?topic=db213-incompatible-changes-applcompat-levels)
 - `ibm-db2-13-incompatible` — [Incompatible changes in Db2 13, function levels, and APARs](https://www.ibm.com/docs/en/db2-for-zos/13.0.0?topic=db213-incompatible-changes-in)
 - `ibm-db2-13-deprecated` — [Deprecated function in Db2 13](https://www.ibm.com/docs/en/db2-for-zos/13.0.0?topic=db213-deprecated-function-in)
+- `ibm-db2-13-catalog-levels` — [Catalog levels in Db2 13](https://www.ibm.com/docs/en/db2-for-zos/13.0.0?topic=db213-catalog-changes)
+- `ibm-db2-13-prdid` — [Product identifier (PRDID) values in Db2 for z/OS](https://www.ibm.com/docs/en/db2-for-zos/13.0.0?topic=work-product-identifier-prdid-values-in-db2forzos)
+
+### Db2 12 function levels
+
+Reviewed 2026-12-26 for [the function-level catalog](function-level-catalog.md) only. Enabling
+APAR records are at `https://www.ibm.com/support/pages/apar/<APAR>`.
+
+- `ibm-db2-12-function-levels` — [Db2 12 function levels](https://www.ibm.com/docs/en/db2-for-zos/12.0.0?topic=12-db2-function-levels)
+- `ibm-db2-12-related-levels` — [Function levels and related levels in Db2 12](https://www.ibm.com/docs/en/db2-for-zos/12.0.0?topic=delivery-function-levels-related-levels-in-db2-12)
+- `ibm-db2-12-prdid` — [Product identifier (PRDID) values in Db2 for z/OS (Db2 12)](https://www.ibm.com/docs/en/db2-for-zos/12.0.0?topic=work-product-identifier-prdid-values-in-db2-zos)
+- `ibm-v12-fl100` — [Db2 12 function level 100](https://www.ibm.com/docs/en/SSEPEK_12.0.0/wnew/src/tpc/db2z_fl_v12r1m100.html)
+- `ibm-v12-fl500` — [Db2 12 function level 500](https://www.ibm.com/docs/en/SSEPEK_12.0.0/wnew/src/tpc/db2z_fl_v12r1m500.html)
+- `ibm-v12-fl501` — [Db2 12 function level 501](https://www.ibm.com/docs/en/SSEPEK_12.0.0/wnew/src/tpc/db2z_fl_v12r1m501.html)
+- `ibm-v12-fl502` — [Db2 12 function level 502](https://www.ibm.com/docs/en/SSEPEK_12.0.0/wnew/src/tpc/db2z_fl_v12r1m502.html)
+- `ibm-v12-fl503` — [Db2 12 function level 503](https://www.ibm.com/docs/en/SSEPEK_12.0.0/wnew/src/tpc/db2z_fl_v12r1m503.html)
+- `ibm-v12-fl504` — [Db2 12 function level 504](https://www.ibm.com/docs/en/SSEPEK_12.0.0/wnew/src/tpc/db2z_fl_v12r1m504.html)
+- `ibm-v12-fl505` — [Db2 12 function level 505](https://www.ibm.com/docs/en/SSEPEK_12.0.0/wnew/src/tpc/db2z_fl_v12r1m505.html)
+- `ibm-v12-fl506` — [Db2 12 function level 506](https://www.ibm.com/docs/en/SSEPEK_12.0.0/wnew/src/tpc/db2z_fl_v12r1m506.html)
+- `ibm-v12-fl507` — [Db2 12 function level 507](https://www.ibm.com/docs/en/SSEPEK_12.0.0/wnew/src/tpc/db2z_fl_v12r1m507.html)
+- `ibm-v12-fl508` — [Db2 12 function level 508](https://www.ibm.com/docs/en/SSEPEK_12.0.0/wnew/src/tpc/db2z_fl_v12r1m508.html)
+- `ibm-v12-fl509` — [Db2 12 function level 509](https://www.ibm.com/docs/en/SSEPEK_12.0.0/wnew/src/tpc/db2z_fl_v12r1m509.html)
+- `ibm-v12-fl510` — [Db2 12 function level 510](https://www.ibm.com/docs/en/SSEPEK_12.0.0/wnew/src/tpc/db2z_fl_v12r1m510.html)
 
 ## Citation policy
 

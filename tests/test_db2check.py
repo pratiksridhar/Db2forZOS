@@ -230,7 +230,7 @@ class CatalogIntegrityTests(unittest.TestCase):
         data = qa.read(paths.FUNCTION_LEVELS)
         clauses = {f"{o}.{c['id']}" for o, obj in self.kb["objects"].items() for c in obj["clauses"]}
         levels = [level["id"] for level in data["levels"]]
-        self.assertEqual(levels, ["V13R1M100"] + [f"V13R1M5{n:02d}" for n in range(0, 10)])
+        self.assertEqual(levels, ["V13R1M100"] + [f"V13R1M5{n:02d}" for n in range(0, 11)])
         refs = {level["source_ref"] for level in data["levels"]} | set(data["source_refs"])
         refs |= {item["source_ref"] for group in ("applcompat_gates", "behavior_changes", "deprecations", "announced_levels") for item in data[group]}
         self.assertFalse(refs - self.kb["sources"].keys())
@@ -246,6 +246,35 @@ class CatalogIntegrityTests(unittest.TestCase):
         code = (ROOT / "tools/db2check.py").read_text()
         for gate in re.findall(r'require\("([a-z0-9-]+)"', code) + list(db2check.TOKEN_GATES.values()):
             self.assertIn(gate, {g["id"] for g in data["applcompat_gates"]})
+
+    def test_function_level_catalog_matches_both_releases(self):
+        catalog = (paths.KB / "function-level-catalog.md").read_text()
+        v13, v12 = qa.read(paths.FUNCTION_LEVELS), qa.read(paths.FUNCTION_LEVELS_V12)
+        self.assertEqual([level["id"] for level in v12["levels"]], ["V12R1M100"] + [f"V12R1M5{n:02d}" for n in range(0, 11)])
+        self.assertFalse(set(v12["source_refs"]) - self.kb["sources"].keys())
+        rows = [line for line in catalog.splitlines() if re.match(r"\| \[V1[23]R1M", line)]
+        expected = []
+        for data in (v13, v12):
+            for level in reversed(data["levels"]):
+                self.assertLessEqual(db2check.level_key(level["catalog_level"]), max(db2check.level_key(level["id"]), (12, 500)))
+                self.assertEqual(level["enabling_apar"] is None, level["enabling_ptf"] is None)
+                url = self.kb["sources"][level["source_ref"]]["url"]
+                cells = (f"[{level['id']}]({url})", level["release"], level["catalog_level"], level["enabling_apar"] or "none",
+                         level["enabling_ptf"] or "none", level["apar_closed"] or "n/a", level["prdid"])
+                expected.append("| " + " | ".join(cells) + " |")
+        self.assertEqual(rows, expected)
+        for level in v12["levels"]:
+            for capability in level["capabilities"]:
+                self.assertIn(f"- {capability}\n", catalog)
+        released = {level["id"] for data in (v13, v12) for level in data["levels"]}
+        self.assertFalse(released & {level["id"] for level in v13["announced_levels"]})
+
+    def test_transfer_ownership_targets_follow_their_function_level(self):
+        for target, level in (("PROCEDURE S.P", "V13R1M509"), ("TRIGGER S.TR", "V13R1M510"), ("VARIABLE S.V", "V13R1M510"),
+                              ("TYPE S.TY", "V13R1M510"), ("ALIAS S.A", "V13R1M510"), ("TABLE S.T", None)):
+            with self.subTest(target=target):
+                report = db2check.analyze(f"TRANSFER OWNERSHIP OF {target} TO USER NEWOWN REVOKE PRIVILEGES;")
+                self.assertEqual(report.compatibility["minimum_applcompat"], level)
 
     def test_chapters_match_the_data(self):
         chapter = (paths.KB / "function-levels.md").read_text()

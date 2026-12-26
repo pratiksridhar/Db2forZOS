@@ -44,6 +44,7 @@ real subsystem values first; see [environment and profiles](docs/environment.md)
 | Look up every command and exit code | [Command reference](docs/commands.md) |
 | Ask an agent for a common task | [Reusable prompts](docs/prompts.md) |
 | Find Db2 utilities, packaging and manual pages | [Db2 13 utilities](kb/utilities.md) |
+| Look up a function level's date, APAR and catalog level | [Function-level catalog](kb/function-level-catalog.md) |
 | Look up IBM syntax, defaults and sources | [IBM-derived reference](kb/README.md) |
 | See what is planned or how we got here | [Roadmap](docs/roadmap.md), [changelog](docs/history/CHANGELOG.md) |
 | Design cases systematically | [Coverage model](docs/test-design/coverage-model.md), [FK case design](docs/test-design/create-table-foreign-key-test-cases.md) |
@@ -52,7 +53,7 @@ real subsystem values first; see [environment and profiles](docs/environment.md)
 
 | Path | Holds | Rule |
 |---|---|---|
-| [kb/](kb/README.md) | IBM-derived chapters, normalized JSON, source manifest | Only official IBM Db2 13 for z/OS content |
+| [kb/](kb/README.md) | IBM-derived chapters, normalized JSON, source manifest | Only official IBM Db2 13 for z/OS content, plus the Db2 12 function-level inventory |
 | [qa/](qa/README.md) | Models, profiles, schemas, variety baseline, legacy agent layer | Inputs the tools read |
 | [examples/](examples/README.md) | Exemplar SQL, request examples, domain schemas, workloads | Tracked worked examples |
 | [docs/](docs/README.md) | Workflows, commands, environment, roadmap, dated reviews | How to work; history under `docs/history/` |

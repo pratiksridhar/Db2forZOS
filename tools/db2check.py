@@ -429,6 +429,8 @@ class Checker:
             target = words[3] if len(words) > 3 and words[2] == "OF" else ""
             if target in ("PROCEDURE", "FUNCTION", "SEQUENCE", "SPECIFIC"):
                 self.require("transfer-ownership-routines", result, f"TRANSFER OWNERSHIP OF {target}")
+            elif target in ("ALIAS", "PUBLIC", "TRIGGER", "TYPE", "VARIABLE"):
+                self.require("transfer-ownership-more-objects", result, f"TRANSFER OWNERSHIP OF {target}")
             self.r.not_checked["TRANSFER OWNERSHIP"] += 1
 
     def reference(self, kind, key, result, what, line=None):
