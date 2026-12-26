@@ -4,9 +4,11 @@ Use this chapter when a request names a function level (FL), when a profile reco
 one, or when generated DDL uses newer syntax. The machine-readable source is
 [db2z13-function-levels.json](data/db2z13-function-levels.json); `tools/ddl.py lint`
 uses it to report the minimum APPLCOMPAT and FL that a script needs and to fail
-gated syntax that the recorded profile cannot run. Reviewed **2026-10-10** against
+gated syntax that the recorded profile cannot run. Reviewed **2026-12-26** against
 `ibm-db2-function-levels`, `ibm-applcompat-v13`, `ibm-applcompat-v12`,
-`ibm-applcompat-incompatible`, `ibm-db2-13-incompatible` and `ibm-db2-13-deprecated`.
+`ibm-applcompat-incompatible`, `ibm-db2-13-incompatible` and `ibm-db2-13-deprecated`; the
+[review record](../docs/history/reviews/function-levels.md) gives its scope. For release dates, APARs and
+PTFs of every Db2 12 and Db2 13 level, see the [function-level catalog](function-level-catalog.md).
 
 Quick lookup: `python3 tools/ddl.py levels --applcompat V13R1M500` lists the gated
 syntax that is not available at that APPLCOMPAT and the default changes in effect.
@@ -15,7 +17,7 @@ syntax that is not available at that APPLCOMPAT and the default changes in effec
 
 - **Function level** activates capabilities for the subsystem or data sharing group.
   Activating a level activates all lower levels. Db2 13 levels are V13R1M100 and
-  V13R1M500 through V13R1M509 on the review date.
+  V13R1M500 through V13R1M510 on the review date.
 - **APPLCOMPAT** is the application compatibility level of the package that runs a
   statement (for DDL scripts, the SPUFI/DSNTEP2/DSNTIAD or client package). New SQL
   syntax and behavior generally needs an APPLCOMPAT level at least equal to the FL
@@ -36,7 +38,7 @@ profile's `product_context`. Without them the linter only reports requirements.
 
 Catalog level V13R1M100; enabling APAR none; source `ibm-fl100`.
 
-IBM capability list: Index look-aside optimization; Sort optimization; Expanded SORTL usage with learning from execution (IBM z15); Improved locking and cross-partition search for INSERT to PBG table spaces; Reduced ECSA storage for IFI buffers; Column names longer than 30 bytes; Relative page numbering for new PBR table spaces (PAGESET_PAGENUM default RELATIVE); Improved default statistics collection granularity; Enhanced space-level recovery with the RECOVER utility.
+IBM capability list: Index look-aside optimization; Sort optimization; Expanded SORTL usage with learning from execution (IBM z15); Improved locking for INSERT to partition-by-growth (PBG) table spaces; Improved cross-partition search for INSERT to PBG table spaces; Reduced agent local below-the-bar (BTB) storage; DBAT availability improvements; Improved performance when using external security; Reduced ECSA storage use for distributed data facility (DDF) processing; Improved storage monitoring and contraction; Dynamic management of CF lock storage by IRLM; Improved Db2 installation and migration process for customizing the amount of private storage for IRLM locks; Memory usage reduced for REBIND with APREUSE; Partition range support in IFCID 306 for users of replication applications; EDITPROC support in IFCID 306 for users of nonproxy mode replication applications; Relative page numbering for new PBR table spaces; Improved default statistics collection granularity; REPAIR utility WRITELOG for decompression dictionaries; Enhanced space-level recovery with the RECOVER utility; Column names longer than 30 bytes; Db2 support for z/OS continuous compliance; More concurrent open data sets in z/OS 2.5; More efficient cleanup for above-the-bar storage; Index page split instrumentation enhancements; Accounting information on the longest wait times for common suspension types; IBM z16 group buffer pool (GBP) residency time; Subsystem parameter simplification; Various new-function APARs.
 
 - **fl100-long-column-names**: Column names can be up to 128 bytes when the TABLE_COL_NAME_EXPANSION subsystem parameter is ON (the limits page spells it TABLE_COLUMN_NAME_EXPANSION); otherwise 30 bytes. Names over 30 bytes can be truncated in SQLDA-based APIs. Checker: `name.length`, `name.column-expansion`.
 - **fl100-pagenum-default**: The PAGESET_PAGENUM default changed to RELATIVE, so an omitted PAGENUM on a new PBR table space uses relative page numbering unless the installation overrides it.
@@ -131,9 +133,18 @@ IBM capability list: Converting Db2 catalog table spaces to UTS (PH70027); Subne
 - **fl509-transfer-ownership**: TRANSFER OWNERSHIP accepts function-designator, PROCEDURE and SEQUENCE at APPLCOMPAT V13R1M509. Checker: `fl.applcompat-gate`.
 - **fl509-plock-hash**: Page sets created after FL 509 with DSSIZE above 64 GB (4 KB pages) or 128 GB (8 KB pages) use a new lock hash algorithm; behavioral, not syntax.
 
+### FL 510 (V13R1M510, 2026-10)
+
+Catalog level V13R1M510; enabling APAR PH72548; source `ibm-fl510`.
+
+IBM capability list: Ownership transfer for more application objects (PH72585); Transaction completion monitoring for triggers (PH72338); Preparation for storing subsystem parameters in the Db2 catalog (PH72548).
+
+- **fl510-transfer-ownership**: TRANSFER OWNERSHIP accepts alias-designator, TRIGGER, TYPE and VARIABLE at APPLCOMPAT V13R1M510. Checker: `fl.applcompat-gate`.
+- **fl510-trigger-urid**: CREATE TRIGGER (basic) accepts REFERENCING UNIT_OF_RECOVERY_ID AS ur-identifier at APPLCOMPAT V13R1M510, not in BEFORE or INSTEAD OF triggers. The transaction-outcome record needs a z/OS log stream named in the LOG_STREAM_NAME subsystem parameter, which needs a Db2 restart to change. Checker: `fl.applcompat-gate`.
+- **fl510-define-no-formats**: The CATMAINT update to catalog level V13R1M510 sets existing DEFINE NO objects to reordered row format and 10-byte RBA/LRSN in SYSTABLEPART.FORMAT, SYSTABLEPART.RBA_FORMAT and SYSINDEXPART.RBA_FORMAT. It also adds SYSIBM.SYSTEM_INFO and SYSIBM.SYSTEM_INFO_H, reserved for future use. No CREATE-statement syntax changes.
+
 ### Announced levels
 
-- **V13R1M510**: The V13R1Mnnn APPLCOMPAT table lists CREATE TRIGGER (basic) REFERENCING UNIT_OF_RECOVERY_ID AS ur-identifier at V13R1M510. No function level 510 page was published on the review date. (`ibm-applcompat-v13`)
 - **V13R1M511**: The Db2 13 deprecation table lists V13R1M511 as the level at which synonyms, hash-organized tables, non-UTS table spaces for base tables, index-controlled partitioning, basic row format, 6-byte RBA/LRSN page sets and SNA/VTAM can no longer be created or accessed. (`ibm-db2-13-deprecated`)
 
 Treat announced levels as planning information only. Do not mark a profile with a
@@ -173,6 +184,7 @@ Db2 13 function level.
 | `workfile-usage` | V13R1M508 | CREATE TABLESPACE, ALTER TABLESPACE | FOR SORT \| FOR DGTT | `ibm-applcompat-v13` |
 | `transfer-ownership-routines` | V13R1M509 | TRANSFER OWNERSHIP | function-designator \| PROCEDURE procedure-name \| SEQUENCE sequence-name | `ibm-applcompat-v13` |
 | `trigger-unit-of-recovery-id` | V13R1M510 | CREATE TRIGGER (basic) | REFERENCING UNIT_OF_RECOVERY_ID AS ur-identifier | `ibm-applcompat-v13` |
+| `transfer-ownership-more-objects` | V13R1M510 | TRANSFER OWNERSHIP | alias-designator \| TRIGGER trigger-name \| TYPE type-name \| VARIABLE variable-name | `ibm-applcompat-v13` |
 
 ## Behavior changes that alter omitted-clause defaults
 

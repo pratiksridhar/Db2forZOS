@@ -44,4 +44,5 @@ Dated records describe the repository when they were written; paths in them may 
 | Parent/child table model source review | [Relational table review](history/reviews/table-relational.md) |
 | How the DDL diff judges product-style rewrites | [Diff review](history/reviews/diff-product-output.md) |
 | ALTER TABLE options, catalog exports and case outcomes | [ALTER and evidence review](history/reviews/alter-table-and-evidence.md) |
+| Which IBM pages back the function-level catalog | [Function-level review](history/reviews/function-levels.md) |
 | ALTER TABLE rules read in the SQL Reference PDF | [ALTER manual review](history/reviews/alter-table-manual.md) |

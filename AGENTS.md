@@ -18,7 +18,8 @@ Realistic domain models are welcome, but spread syntax variants across them.
 ## SQL-first workflow for domain schemas
 
 1. Read `kb/dialect-traps.md` and the object chapters you need under `kb/objects/`.
-   Read `kb/function-levels.md` when a level is named or newer syntax is used.
+   Read `kb/function-levels.md` when a level is named or newer syntax is used, and
+   `kb/function-level-catalog.md` for release dates, APARs and Db2 12 levels.
 2. Record the request in `generated/<id>/request.json`, or
    `examples/domains/<id>/request.json` when the user wants it tracked (see
    `docs/workflows/requests-and-plans.md`). Unknown environment values stay explicit
@@ -119,7 +120,7 @@ Realistic domain models are welcome, but spread syntax variants across them.
 
 | Content | Location |
 |---|---|
-| IBM-derived chapters, normalized JSON, source manifest | `kb/` (official IBM Db2 13 content only) |
+| IBM-derived chapters, normalized JSON, source manifest | `kb/` (official IBM Db2 13 content; the only Db2 12 content is the function-level inventory) |
 | Models, profiles, schemas, variety baseline | `qa/` |
 | Your output for a request | `generated/<id>/` (ignored by git) |
 | A domain schema the user wants kept | `examples/domains/<id>/` |

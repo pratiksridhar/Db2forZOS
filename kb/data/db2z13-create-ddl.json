@@ -446,6 +446,78 @@
     "ibm-db2-13-deprecated": {
       "title": "Deprecated function in Db2 13",
       "url": "https://www.ibm.com/docs/en/db2-for-zos/13.0.0?topic=db213-deprecated-function-in"
+    },
+    "ibm-fl510": {
+      "title": "Function level 510",
+      "url": "https://www.ibm.com/docs/en/SSEPEK_13.0.0/wnew/src/tpc/db2z_fl_v13r1m510.html"
+    },
+    "ibm-db2-13-catalog-levels": {
+      "title": "Catalog levels in Db2 13",
+      "url": "https://www.ibm.com/docs/en/db2-for-zos/13.0.0?topic=db213-catalog-changes"
+    },
+    "ibm-db2-13-prdid": {
+      "title": "Product identifier (PRDID) values in Db2 for z/OS",
+      "url": "https://www.ibm.com/docs/en/db2-for-zos/13.0.0?topic=work-product-identifier-prdid-values-in-db2forzos"
+    },
+    "ibm-db2-12-function-levels": {
+      "title": "Db2 12 function levels",
+      "url": "https://www.ibm.com/docs/en/db2-for-zos/12.0.0?topic=12-db2-function-levels"
+    },
+    "ibm-db2-12-related-levels": {
+      "title": "Function levels and related levels in Db2 12",
+      "url": "https://www.ibm.com/docs/en/db2-for-zos/12.0.0?topic=delivery-function-levels-related-levels-in-db2-12"
+    },
+    "ibm-db2-12-prdid": {
+      "title": "Product identifier (PRDID) values in Db2 for z/OS (Db2 12)",
+      "url": "https://www.ibm.com/docs/en/db2-for-zos/12.0.0?topic=work-product-identifier-prdid-values-in-db2-zos"
+    },
+    "ibm-v12-fl100": {
+      "title": "Db2 12 function level 100",
+      "url": "https://www.ibm.com/docs/en/SSEPEK_12.0.0/wnew/src/tpc/db2z_fl_v12r1m100.html"
+    },
+    "ibm-v12-fl500": {
+      "title": "Db2 12 function level 500",
+      "url": "https://www.ibm.com/docs/en/SSEPEK_12.0.0/wnew/src/tpc/db2z_fl_v12r1m500.html"
+    },
+    "ibm-v12-fl501": {
+      "title": "Db2 12 function level 501",
+      "url": "https://www.ibm.com/docs/en/SSEPEK_12.0.0/wnew/src/tpc/db2z_fl_v12r1m501.html"
+    },
+    "ibm-v12-fl502": {
+      "title": "Db2 12 function level 502",
+      "url": "https://www.ibm.com/docs/en/SSEPEK_12.0.0/wnew/src/tpc/db2z_fl_v12r1m502.html"
+    },
+    "ibm-v12-fl503": {
+      "title": "Db2 12 function level 503",
+      "url": "https://www.ibm.com/docs/en/SSEPEK_12.0.0/wnew/src/tpc/db2z_fl_v12r1m503.html"
+    },
+    "ibm-v12-fl504": {
+      "title": "Db2 12 function level 504",
+      "url": "https://www.ibm.com/docs/en/SSEPEK_12.0.0/wnew/src/tpc/db2z_fl_v12r1m504.html"
+    },
+    "ibm-v12-fl505": {
+      "title": "Db2 12 function level 505",
+      "url": "https://www.ibm.com/docs/en/SSEPEK_12.0.0/wnew/src/tpc/db2z_fl_v12r1m505.html"
+    },
+    "ibm-v12-fl506": {
+      "title": "Db2 12 function level 506",
+      "url": "https://www.ibm.com/docs/en/SSEPEK_12.0.0/wnew/src/tpc/db2z_fl_v12r1m506.html"
+    },
+    "ibm-v12-fl507": {
+      "title": "Db2 12 function level 507",
+      "url": "https://www.ibm.com/docs/en/SSEPEK_12.0.0/wnew/src/tpc/db2z_fl_v12r1m507.html"
+    },
+    "ibm-v12-fl508": {
+      "title": "Db2 12 function level 508",
+      "url": "https://www.ibm.com/docs/en/SSEPEK_12.0.0/wnew/src/tpc/db2z_fl_v12r1m508.html"
+    },
+    "ibm-v12-fl509": {
+      "title": "Db2 12 function level 509",
+      "url": "https://www.ibm.com/docs/en/SSEPEK_12.0.0/wnew/src/tpc/db2z_fl_v12r1m509.html"
+    },
+    "ibm-v12-fl510": {
+      "title": "Db2 12 function level 510",
+      "url": "https://www.ibm.com/docs/en/SSEPEK_12.0.0/wnew/src/tpc/db2z_fl_v12r1m510.html"
     }
   },
   "objects": {
